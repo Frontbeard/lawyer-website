@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { useNavigate } from "react-router-dom"
 import { Moon, Sun } from "lucide-react"
 import { toast } from "sonner"
 import { MRLogo } from "../components/mr-logo"
@@ -551,7 +550,6 @@ function LawyerPanel({
 }
 
 export default function DashboardPage() {
-  const navigate = useNavigate()
   const [state, setState] = useState(() => loadState())
   const [jurisdiction, setJurisdiction] = useState<Jurisdiction>("PBA")
   const [showLawyer, setShowLawyer] = useState(false)
@@ -703,7 +701,6 @@ export default function DashboardPage() {
                   className="text-muted-foreground px-2 text-xs"
                   onClick={() => {
                     logout()
-                    navigate("/login", { replace: true })
                   }}
                 >
                   Salir
@@ -731,7 +728,6 @@ export default function DashboardPage() {
                 className="text-muted-foreground"
                 onClick={() => {
                   logout()
-                  navigate("/login", { replace: true })
                 }}
               >
                 Salir
